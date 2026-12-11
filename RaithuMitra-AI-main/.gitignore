@@ -1,0 +1,13 @@
+.env
+__pycache__/
+*.py[cod]
+node_modules/
+dist/
+target/
+.idea/
+*.iml
+ml-service/artifacts/*.joblib
+ml-service/artifacts/model_metadata.json
+!ml-service/artifacts/.gitkeep
+ml-service/.venv/
+mysql-data/

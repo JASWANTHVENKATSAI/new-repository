@@ -1,0 +1,57 @@
+services:
+  mysql:
+    image: mysql:8.4
+    environment:
+      MYSQL_DATABASE: crop_advisor
+      MYSQL_USER: crop_user
+      MYSQL_PASSWORD: crop_password
+      MYSQL_ROOT_PASSWORD: root_password_change_me
+    ports: ["3306:3306"]
+    volumes:
+      - mysql-data:/var/lib/mysql
+      - ./database/schema.sql:/docker-entrypoint-initdb.d/01-schema.sql:ro
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-proot_password_change_me"]
+      interval: 10s
+      timeout: 5s
+      retries: 12
+  ml-service:
+    build:
+      context: .
+      dockerfile: ml-service/Dockerfile
+    ports: ["8000:8000"]
+    volumes:
+      - ml-artifacts:/service/artifacts
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/health')"]
+      interval: 10s
+      timeout: 5s
+      retries: 15
+  backend:
+    build: ./backend/crop-advisor-api
+    environment:
+      DB_URL: jdbc:mysql://mysql:3306/crop_advisor?useSSL=false&allowPublicKeyRetrieval=true
+      DB_USERNAME: crop_user
+      DB_PASSWORD: crop_password
+      ML_SERVICE_URL: http://ml-service:8000
+      JWT_SECRET: ${JWT_SECRET:-development-only-change-this-secret-to-a-long-random-value}
+    ports: ["9292:9292"]
+    depends_on:
+      mysql: { condition: service_healthy }
+      ml-service: { condition: service_healthy }
+    healthcheck:
+      test: ["CMD-SHELL", "wget -qO- http://localhost:9292/api/health | grep -q '\"status\":\"ok\"'"]
+      interval: 10s
+      timeout: 5s
+      retries: 12
+  frontend:
+    build:
+      context: ./frontend/crop-advisor-ui
+      args:
+        VITE_API_BASE_URL: http://localhost:9292
+    ports: ["5173:80"]
+    depends_on:
+      backend: { condition: service_healthy }
+volumes:
+  mysql-data:
+  ml-artifacts:

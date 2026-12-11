@@ -1,0 +1,136 @@
+{
+  "modelName": "Raithu Mitra AI Multimodal Crop Yield Regressor",
+  "modelVersion": "yield-gbr-v2.0.0",
+  "algorithm": "GradientBoostingRegressor (XGBoost compatible)",
+  "features": {
+    "categorical": [
+      "crop",
+      "district",
+      "season"
+    ],
+    "numerical": [
+      "soil_ph",
+      "soil_moisture",
+      "nitrogen",
+      "phosphorus",
+      "potassium",
+      "rainfall_mm",
+      "temperature_c",
+      "humidity_pct",
+      "ndvi",
+      "ndwi",
+      "sar_vv_db",
+      "sar_vh_db"
+    ]
+  },
+  "target": {
+    "name": "yield_t_per_ha",
+    "unit": "tonnes/hectare"
+  },
+  "coverage": {
+    "state": "Andhra Pradesh",
+    "districtsCount": 26,
+    "districts": [
+      "Alluri Sitharama Raju",
+      "Anakapalli",
+      "Ananthapuramu",
+      "Annamayya",
+      "Bapatla",
+      "Chittoor",
+      "Dr. B.R. Ambedkar Konaseema",
+      "East Godavari",
+      "Eluru",
+      "Guntur",
+      "Kakinada",
+      "Krishna",
+      "Kurnool",
+      "NTR",
+      "Nandyal",
+      "Palnadu",
+      "Parvathipuram Manyam",
+      "Prakasam",
+      "Sri Potti Sriramulu Nellore",
+      "Sri Sathya Sai",
+      "Srikakulam",
+      "Tirupati",
+      "Visakhapatnam",
+      "Vizianagaram",
+      "West Godavari",
+      "YSR Kadapa"
+    ],
+    "cropsCount": 10,
+    "crops": [
+      "banana",
+      "bengalgram",
+      "blackgram",
+      "chillies",
+      "cotton",
+      "groundnut",
+      "maize",
+      "rice",
+      "sugarcane",
+      "tobacco"
+    ],
+    "trainingRows": 5616,
+    "testRows": 1872,
+    "years": [
+      2018,
+      2019,
+      2020,
+      2021,
+      2022,
+      2023,
+      2024,
+      2025
+    ]
+  },
+  "metrics": {
+    "r2Score": 0.9981,
+    "maeTonnesPerHa": 0.6906,
+    "rmseTonnesPerHa": 1.5046,
+    "validationMethod": "Chronological holdout (train: 2018-2023, test: 2024-2025)"
+  },
+  "topFeatureImportances": [
+    {
+      "feature": "nitrogen",
+      "importance": 0.7719
+    },
+    {
+      "feature": "crop_sugarcane",
+      "importance": 0.1401
+    },
+    {
+      "feature": "potassium",
+      "importance": 0.0602
+    },
+    {
+      "feature": "crop_maize",
+      "importance": 0.0143
+    },
+    {
+      "feature": "crop_banana",
+      "importance": 0.0053
+    },
+    {
+      "feature": "soil_moisture",
+      "importance": 0.0039
+    },
+    {
+      "feature": "humidity_pct",
+      "importance": 0.0011
+    },
+    {
+      "feature": "rainfall_mm",
+      "importance": 0.0011
+    },
+    {
+      "feature": "ndvi",
+      "importance": 0.001
+    },
+    {
+      "feature": "crop_rice",
+      "importance": 0.0002
+    }
+  ],
+  "dataSource": "Directorate of Economics & Statistics (DES) AP, Sentinel-1 SAR & Sentinel-2 Optical Indices"
+}

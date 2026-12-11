@@ -1,0 +1,19 @@
+/* Locally supplied imagery for the landing page, cards, and signed-in home slider. */
+.landing .hero-image{background-image:url('/images/hero-sprout.jpg')!important;background-size:auto 100%;background-repeat:no-repeat;background-position:right center;background-color:#e9f4d7;animation:none}
+.landing .hero-cover{background:linear-gradient(90deg,#f6fbef 0%,#f6fbef 34%,#f6fbefc9 48%,#f6fbef68 64%,#f6fbef12 100%)}
+
+.home-hero{position:relative;isolation:isolate;overflow:hidden;background:linear-gradient(90deg,#eff8e9f5 20%,#eff8e99c 46%,#eff8e938 100%),var(--home-visual) center/cover;transition:background-image .65s ease}
+.home-hero-content{position:relative;z-index:1}
+.home-visual-control{position:absolute;z-index:1;right:1.4rem;bottom:1.25rem;display:grid;gap:.45rem;justify-items:end;color:#103c2a;font-size:.72rem;font-weight:800;text-shadow:0 1px 10px #fff}
+.home-visual-control>div{display:flex;gap:.4rem}
+.home-visual-control button{width:.6rem;height:.6rem;border:0;border-radius:999px;background:#ffffffaa;padding:0;box-shadow:0 1px 6px #12352855}
+.home-visual-control button.active{width:1.65rem;background:#198a50}
+
+.landing .feature-card:nth-child(1){--card-image:url('/images/smart-farming.jpg')}
+.landing .feature-card:nth-child(2){--card-image:url('/images/rice-field.jpg')}
+.landing .feature-card:nth-child(3){--card-image:url('/images/seedlings.jpg')}
+.landing .feature-card{background:linear-gradient(180deg,#f6fff5ed,#f6fff5fa),var(--card-image) center/cover}
+.landing .feature-card::before{background:linear-gradient(145deg,#187d49e8,#0d5d43ed),var(--card-image) center/cover}
+.landing .feature-card p{color:#355d4b}
+
+@media(max-width:580px){.home-visual-control{right:1rem;bottom:1rem}}
