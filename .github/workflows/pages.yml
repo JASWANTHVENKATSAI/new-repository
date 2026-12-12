@@ -28,20 +28,20 @@ jobs:
         with:
           node-version: 22
           cache: npm
-          cache-dependency-path: frontend/crop-advisor-ui/package-lock.json
+          cache-dependency-path: RaithuMitra-AI-main/frontend/crop-advisor-ui/package-lock.json
 
       - name: Install dependencies
-        working-directory: frontend/crop-advisor-ui
+        working-directory: RaithuMitra-AI-main/frontend/crop-advisor-ui
         run: npm ci
 
       - name: Build frontend
-        working-directory: frontend/crop-advisor-ui
+        working-directory: RaithuMitra-AI-main/frontend/crop-advisor-ui
         run: npm run build -- --base "/${{ github.event.repository.name }}/"
 
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3
         with:
-          path: frontend/crop-advisor-ui/dist
+          path: RaithuMitra-AI-main/frontend/crop-advisor-ui/dist
 
   deploy:
     environment:
