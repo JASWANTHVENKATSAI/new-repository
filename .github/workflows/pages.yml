@@ -8,9 +8,7 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: read
-  pages: write
-  id-token: write
+  contents: write
 
 concurrency:
   group: pages
@@ -38,18 +36,12 @@ jobs:
         working-directory: RaithuMitra-AI-main/frontend/crop-advisor-ui
         run: npm run build -- --base "/${{ github.event.repository.name }}/"
 
-      - name: Upload Pages artifact
-        uses: actions/upload-pages-artifact@v3
-        with:
-          path: RaithuMitra-AI-main/frontend/crop-advisor-ui/dist
-
-  deploy:
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
-    runs-on: ubuntu-latest
-    needs: build
-    steps:
-      - name: Deploy to GitHub Pages
-        id: deployment
-        uses: actions/deploy-pages@v4
+      - name: Publish site files to the Pages branch root
+        working-directory: RaithuMitra-AI-main/frontend/crop-advisor-ui
+        run: |
+          cp -R dist/. "$GITHUB_WORKSPACE/"
+          git -C "$GITHUB_WORKSPACE" add -f index.html assets images
+          if ! git -C "$GITHUB_WORKSPACE" diff --cached --quiet; then
+            git -C "$GITHUB_WORKSPACE" -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" commit -m "Update GitHub Pages frontend"
+            git -C "$GITHUB_WORKSPACE" push
+          fi
